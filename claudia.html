@@ -1,0 +1,676 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Saladerie De Claudia — Douala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --leaf: #2E7D32;
+      --lime: #A5D6A7;
+      --cream: #FFF8E7;
+      --charcoal: #222;
+      --white: #fff;
+      --shadow: 0 10px 30px rgba(46,125,50,0.08);
+      --shadow-lg: 0 20px 40px rgba(46,125,50,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .logo { font-family: 'Poppins', sans-serif; font-weight: 700; line-height: 1.2; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,248,231,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46,125,50,0.08);
+    }
+    .nav-container {
+      max-width: 1160px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .logo { font-size: 1.35rem; color: var(--leaf); text-decoration: none; white-space: nowrap; }
+    .logo span { color: var(--charcoal); font-weight: 600; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; font-weight: 500; color: var(--charcoal);
+      position: relative; padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: var(--leaf); transition: width .3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .lang-toggle { display: flex; align-items: center; gap: 6px; background: white; padding: 6px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .lang-toggle button { background: none; border: none; font-weight: 600; cursor: pointer; color: #999; font-size: 0.9rem; padding: 2px 6px; transition: color .2s; }
+    .lang-toggle button.active { color: var(--leaf); }
+    .lang-toggle span { color: #ddd; }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; width: 40px; height: 40px; border-radius: 12px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--charcoal); margin: 4px auto; transition: .3s; }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 92vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: white; padding: 100px 20px 80px; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: -2;
+      background:
+        radial-gradient(1000px 500px at 85% -10%, rgba(255,248,231,0.28), transparent 60%),
+        radial-gradient(800px 400px at 15% 25%, rgba(165,214,167,0.3), transparent 55%),
+        linear-gradient(160deg, #1B5E20 0%, #2E7D32 38%, #43A047 70%, #66BB6A 100%);
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(circle at 30% 20%, rgba(165,214,167,0.25), transparent 50%);
+    }
+    .hero-content { max-width: 840px; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-bottom: 18px; text-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+    .hero p { font-size: clamp(1.05rem, 2.2vw, 1.3rem); opacity: 0.95; margin: 0 auto 36px; max-width: 640px; }
+    .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px; transition: all .3s; font-size: 1rem;
+      border: 2px solid transparent; cursor: pointer;
+    }
+    .btn.primary { background: var(--leaf); color: white; box-shadow: 0 8px 20px rgba(46,125,50,0.3); }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(46,125,50,0.4); background: #246428; }
+    .btn.secondary { background: white; color: var(--leaf); border-color: white; }
+    .btn.secondary:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 90px 0; }
+    .section-head { text-align: center; margin-bottom: 50px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--charcoal); margin-bottom: 12px; }
+    .section-head p { color: #666; max-width: 600px; margin: 0 auto; }
+
+    /* About */
+    #apropos { background: white; }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+    .img-wrap { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); position: relative; background: linear-gradient(135deg, #FFF8E7, #E8F5E9); }
+    .about-visual { width: 100%; height: 100%; aspect-ratio: 4/3.2; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #FFF8E7 0%, #E8F5E9 60%, #C8E6C9 100%); position: relative; }
+    .about-visual::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(46,125,50,0.15), transparent 60%); }
+    .about-visual svg { width: 72%; height: auto; max-width: 340px; transition: transform .6s ease; filter: drop-shadow(0 10px 20px rgba(46,125,50,0.15)); }
+    .img-wrap:hover .about-visual svg { transform: scale(1.04) rotate(-1deg); }
+    .about-content h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 18px; color: var(--leaf); }
+    .about-content p { color: #444; margin-bottom: 14px; font-size: 1.05rem; }
+    .badges { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge { background: var(--lime); color: #1b5e20; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+
+    /* Menu */
+    #menu { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+    .menu-tabs { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+    .tab-btn { background: white; border: 2px solid #e6e0d4; padding: 10px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; transition: all .3s; font-family: 'Poppins', sans-serif; color: #555; font-size: 0.95rem; }
+    .tab-btn.active, .tab-btn:hover { background: var(--leaf); color: white; border-color: var(--leaf); box-shadow: 0 6px 16px rgba(46,125,50,0.2); transform: translateY(-1px); }
+    .tab-content { display: none; animation: fadeIn .4s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; }
+    .card { background: white; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .card-img { height: 200px; overflow: hidden; background: linear-gradient(135deg, #FFF8E7 0%, #E8F5E9 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+    .card-img::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(165,214,167,0.22), transparent 55%); pointer-events: none; }
+    .card-img svg { width: 88px; height: 88px; filter: drop-shadow(0 8px 16px rgba(46,125,50,0.18)); transition: transform .5s ease; }
+    .card:hover .card-img svg { transform: scale(1.08) translateY(-2px); }
+    .card-body { padding: 20px 22px 22px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .card-head h3 { font-size: 1.15rem; margin: 0; color: var(--charcoal); }
+    .price { color: var(--leaf); font-weight: 700; background: #e8f5e9; padding: 6px 12px; border-radius: 12px; font-size: 0.92rem; white-space: nowrap; }
+    .card-body p { color: #5a5a5a; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Contact */
+    #contact { background: white; }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: start; }
+    .info-card { background: var(--cream); padding: 32px; border-radius: 26px; box-shadow: var(--shadow); }
+    .info-card h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--leaf); }
+    .info-list { list-style: none; display: grid; gap: 18px; }
+    .info-list li { display: flex; gap: 14px; align-items: flex-start; }
+    .icon { width: 40px; height: 40px; background: var(--lime); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+    .info-text strong { display: block; font-weight: 600; margin-bottom: 2px; color: var(--charcoal); }
+    .info-text span, .info-text a { color: #555; text-decoration: none; }
+    .info-text a:hover { color: var(--leaf); }
+    .whatsapp-btn { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: white !important; padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; margin-top: 6px; text-decoration: none; }
+    .whatsapp-btn:hover { background: #1ebe5a; }
+    .contact-form { background: white; padding: 32px; border-radius: 26px; box-shadow: var(--shadow); border: 1px solid #f0ebe0; }
+    .contact-form h3 { font-size: 1.4rem; margin-bottom: 18px; color: var(--charcoal); }
+    .form-group { margin-bottom: 16px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 13px 15px; border: 1.5px solid #e6e0d4; border-radius: 14px;
+      font-family: 'Inter', sans-serif; font-size: 1rem; background: #fffdf6; transition: border .2s, box-shadow .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(46,125,50,0.15); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-submit { width: 100%; justify-content: center; }
+
+    /* Footer */
+    footer { background: var(--leaf); color: white; padding: 40px 20px; text-align: center; }
+    footer p { opacity: 0.9; margin-bottom: 8px; }
+    footer a { color: var(--lime); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .grid-2, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); flex-direction: column; padding: 20px; gap: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.05); transform: translateY(-10px); opacity: 0; pointer-events: none; transition: all .3s; }
+      .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+      .menu-toggle { display: block; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 70px 0; }
+      .hero { min-height: 84vh; padding: 80px 20px; }
+      .info-card, .contact-form { padding: 24px; }
+      .tab-btn { padding: 9px 16px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#accueil" class="logo">La Saladerie <span>De Claudia</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
+        <a href="#apropos" data-fr="À propos" data-en="About">À propos</a>
+        <a href="#menu" data-fr="Menu" data-en="Menu">Menu</a>
+        <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+      </nav>
+      <div class="header-right">
+        <div class="lang-toggle">
+          <button data-lang="fr" class="active">FR</button><span>|</span><button data-lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content container">
+        <h1 data-fr="Fraîcheur dans chaque bol" data-en="Freshness in every bowl">Fraîcheur dans chaque bol</h1>
+        <p data-fr="Salades signature, bowls et jus pressés à Douala" data-en="Signature salads, bowls and cold-pressed juices in Douala">Salades signature, bowls et jus pressés à Douala</p>
+        <div class="cta">
+          <a href="#menu" class="btn primary" data-fr="Voir le menu" data-en="See menu">Voir le menu</a>
+          <a href="https://wa.me/237677551591" target="_blank" class="btn secondary" data-fr="Commander sur WhatsApp" data-en="Order on WhatsApp">Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="apropos">
+      <div class="container grid-2">
+        <div class="img-wrap">
+          <div class="about-visual" aria-hidden="true">
+            <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="av1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#FFF8E7"/>
+                </linearGradient>
+                <linearGradient id="av2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#43A047"/>
+                  <stop offset="100%" stop-color="#2E7D32"/>
+                </linearGradient>
+                <linearGradient id="av3" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#A5D6A7"/>
+                  <stop offset="100%" stop-color="#66BB6A"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="320" rx="28" fill="url(#av1)"/>
+              <ellipse cx="200" cy="210" rx="140" ry="50" fill="#E8F5E9"/>
+              <ellipse cx="200" cy="180" rx="150" ry="75" fill="white" stroke="#EDE7D9" stroke-width="3"/>
+              <g transform="translate(65,75)">
+                <path d="M35 95c18-32 52-52 95-48 38 3 68 22 82 48-22 16-50 24-86 23-42-1-70-8-91-23z" fill="url(#av2)" opacity="0.95"/>
+                <path d="M55 85c12-18 32-28 55-26" fill="none" stroke="#1B5E20" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+                <circle cx="95" cy="70" r="16" fill="#E53935"/>
+                <circle cx="145" cy="58" r="13" fill="#FFB300"/>
+                <circle cx="175" cy="90" r="14" fill="#7CB342"/>
+                <circle cx="70" cy="105" r="11" fill="url(#av3)"/>
+                <path d="M110 115c18-8 36-6 50 4" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="about-content">
+          <h2 data-fr="À propos" data-en="About">À propos</h2>
+          <p data-fr="Fondée par Claudia à Douala, La Saladerie célèbre le frais, le local et le fait maison. Nos légumes viennent de producteurs locaux, nos sauces sont préparées chaque matin, et chaque bol est composé avec soin." data-en="Founded by Claudia in Douala, La Saladerie celebrates fresh, local, and homemade food. Our vegetables come from local growers, our dressings are made fresh daily, and every bowl is crafted with care.">Fondée par Claudia à Douala, La Saladerie célèbre le frais, le local et le fait maison. Nos légumes viennent de producteurs locaux, nos sauces sont préparées chaque matin, et chaque bol est composé avec soin.</p>
+          <p data-fr="Une pause saine, colorée et gourmande au cœur du Littoral." data-en="A healthy, colorful, and delicious break in the heart of Littoral.">Une pause saine, colorée et gourmande au cœur du Littoral.</p>
+          <div class="badges">
+            <span class="badge" data-fr="Local" data-en="Local">Local</span>
+            <span class="badge" data-fr="Fait maison" data-en="Homemade">Fait maison</span>
+            <span class="badge" data-fr="Frais du jour" data-en="Daily Fresh">Frais du jour</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-fr="Notre Menu" data-en="Our Menu">Notre Menu</h2>
+          <p data-fr="Tout est préparé à la commande avec des produits frais" data-en="Everything made to order with fresh ingredients">Tout est préparé à la commande avec des produits frais</p>
+        </div>
+
+        <div class="menu-tabs">
+          <button class="tab-btn active" data-tab="salades" data-fr="Salades Signature" data-en="Signature Salads">Salades Signature</button>
+          <button class="tab-btn" data-tab="bowls" data-fr="Bowls Chauds" data-en="Hot Bowls">Bowls Chauds</button>
+          <button class="tab-btn" data-tab="smoothies" data-fr="Smoothies & Jus" data-en="Smoothies & Juices">Smoothies & Jus</button>
+          <button class="tab-btn" data-tab="desserts" data-fr="Desserts Légers" data-en="Light Desserts">Desserts Légers</button>
+        </div>
+
+        <!-- Tab 1: Salades Signature -->
+        <div id="salades" class="tab-content active">
+          <div class="menu-grid">
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="60" cy="58" r="36" fill="#FFF8E7" stroke="#F0EADF" stroke-width="3"/>
+                  <ellipse cx="60" cy="78" rx="36" ry="16" fill="#43A047" opacity="0.9"/>
+                  <path d="M32 58c10-16 24-24 36-24s26 8 36 24" fill="none" stroke="#2E7D32" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+                  <circle cx="48" cy="50" r="5" fill="#E39A3B"/><circle cx="70" cy="46" r="4" fill="#FFB300"/><circle cx="82" cy="58" r="3.5" fill="#FFF"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Salade César Poulet" data-en="Chicken Caesar Salad">Salade César Poulet</h3><span class="price">2 500 FCFA</span></div>
+                <p data-fr="Poulet grillé, romaine, parmesan" data-en="Grilled chicken, romaine, parmesan">Poulet grillé, romaine, parmesan</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="60" cy="58" r="36" fill="#FFF8E7" stroke="#F0EADF" stroke-width="3"/>
+                  <ellipse cx="60" cy="78" rx="36" ry="16" fill="#66BB6A" opacity="0.9"/>
+                  <path d="M34 60c10-14 22-22 34-22s24 8 34 22" fill="none" stroke="#2E7D32" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+                  <circle cx="52" cy="48" r="5" fill="#7CB342"/><circle cx="68" cy="42" r="4" fill="#A5D6A7"/><circle cx="80" cy="52" r="3" fill="#FFB300"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Veggie Quinoa" data-en="Veggie Quinoa">Veggie Quinoa</h3><span class="price">2 500 FCFA</span></div>
+                <p data-fr="Quinoa, avocat, légumes croquants" data-en="Quinoa, avocado, crunchy veg">Quinoa, avocat, légumes croquants</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="60" cy="58" r="36" fill="#FFF8E7" stroke="#F0EADF" stroke-width="3"/>
+                  <ellipse cx="60" cy="78" rx="36" ry="16" fill="#43A047" opacity="0.9"/>
+                  <path d="M34 58c10-15 22-23 34-23s24 8 34 23" fill="none" stroke="#2E7D32" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+                  <ellipse cx="55" cy="50" rx="7" ry="4" fill="#FF8A65" transform="rotate(-15 55 50)"/><circle cx="75" cy="46" r="5" fill="#558B2F"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Saumon Avocat" data-en="Salmon Avocado">Saumon Avocat</h3><span class="price">2 500 FCFA</span></div>
+                <p data-fr="Saumon fumé, avocat, citron" data-en="Smoked salmon, avocado, lemon">Saumon fumé, avocat, citron</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="60" cy="58" r="36" fill="#FFF8E7" stroke="#F0EADF" stroke-width="3"/>
+                  <ellipse cx="60" cy="78" rx="36" ry="16" fill="#4CAF50" opacity="0.9"/>
+                  <path d="M32 58c10-16 24-24 36-24s26 8 36 24" fill="none" stroke="#1B5E20" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+                  <circle cx="50" cy="47" r="3" fill="#FFB300"/><circle cx="62" cy="43" r="3" fill="#E53935"/><circle cx="72" cy="50" r="2.5" fill="#FFF"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Salade Claudia" data-en="Claudia Special">Salade Claudia</h3><span class="price">2 500 FCFA</span></div>
+                <p data-fr="Mix du chef, graines, vinaigrette maison" data-en="Chef's mix, seeds, house dressing">Mix du chef, graines, vinaigrette maison</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Bowls Chauds -->
+        <div id="bowls" class="tab-content">
+          <div class="menu-grid">
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#2E7D32" opacity="0.9"/>
+                  <path d="M44 38c0-5 3-8 5-12M58 34c0-6 4-9 6-13M72 38c0-5 3-8 5-12" fill="none" stroke="#C8E6C9" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="50" cy="58" r="3" fill="#FFB300"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Poulet" data-en="Chicken">Poulet</h3><span class="price">2 500 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#388E3C" opacity="0.9"/>
+                  <path d="M46 36c0-5 3-8 5-12M64 32c0-6 4-9 6-13" fill="none" stroke="#DCEDC8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Porc" data-en="Pork">Porc</h3><span class="price">2 500 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#1B5E20" opacity="0.85"/>
+                  <path d="M42 42c6-5 14-7 22-6M70 38c4-4 8-7 10-11" fill="none" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Poisson" data-en="Fish">Poisson</h3><span class="price">2 500 - 4 500 FCFA</span></div>
+                <p data-fr="selon taille" data-en="depending on size">selon taille</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#43A047" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Crevettes" data-en="Shrimp">Crevettes</h3><span class="price">2 500 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#2E7D32" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Gésiers" data-en="Gizzards">Gésiers</h3><span class="price">2 000 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#388E3C" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Gésier-Crevettes" data-en="Gizzard & Shrimp">Gésier-Crevettes</h3><span class="price">3 000 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#1B5E20" opacity="0.9"/>
+                  <circle cx="48" cy="60" r="3" fill="#A5D6A7"/><circle cx="62" cy="58" r="2.5" fill="#FFF8E7"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Ndolé Poulet/Porc" data-en="Ndolé Chicken/Pork">Ndolé Poulet/Porc</h3><span class="price">2 500 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#2E7D32" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Ndolé Crevettes" data-en="Ndolé Shrimp">Ndolé Crevettes</h3><span class="price">3 000 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="72" rx="38" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="24" y="58" width="72" height="24" rx="12" fill="#43A047" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Macaroni au gésier/crevettes" data-en="Macaroni with gizzard/shrimp">Macaroni au gésier/crevettes</h3><span class="price">2 500 FCFA</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Smoothies & Jus -->
+        <div id="smoothies" class="tab-content">
+          <div class="menu-grid">
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="42" y="28" width="36" height="54" rx="6" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="42" y="44" width="36" height="38" rx="4" fill="#66BB6A" opacity="0.85"/>
+                  <path d="M48 34c4-6 10-8 16-6" fill="none" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Green Detox" data-en="Green Detox">Green Detox</h3><span class="price">2 000 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="42" y="28" width="36" height="54" rx="6" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="42" y="44" width="36" height="38" rx="4" fill="#FFB300" opacity="0.85"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Passion Mangue" data-en="Mango Passion">Passion Mangue</h3><span class="price">2 000 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="42" y="28" width="36" height="54" rx="6" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="42" y="44" width="36" height="38" rx="4" fill="#C62828" opacity="0.8"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Jus Bissap" data-en="Hibiscus Juice">Jus Bissap</h3><span class="price">1 500 FCFA</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 4: Desserts -->
+        <div id="desserts" class="tab-content">
+          <div class="menu-grid">
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="34" y="40" width="52" height="38" rx="8" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <rect x="36" y="52" width="48" height="24" rx="6" fill="#FFF8E7"/>
+                  <circle cx="50" cy="58" r="4" fill="#E53935"/><circle cx="64" cy="62" r="3" fill="#FFB300"/><circle cx="72" cy="56" r="3" fill="#66BB6A"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Yaourt aux fruits" data-en="Fruit Yogurt">Yaourt aux fruits</h3><span class="price">1 500 FCFA</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-img">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="60" cy="70" rx="34" ry="14" fill="#FFF" stroke="#EDE7D9" stroke-width="3"/>
+                  <ellipse cx="60" cy="62" rx="30" ry="12" fill="#FFF8E7"/>
+                  <circle cx="48" cy="60" r="5" fill="#E53935"/><circle cx="62" cy="55" r="4" fill="#FFB300"/><circle cx="74" cy="61" r="4" fill="#43A047"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-head"><h3 data-fr="Salade de fruits" data-en="Fruit Salad">Salade de fruits</h3><span class="price">2 000 FCFA</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Livraison -->
+    <section id="livraison" style="background: white; padding: 70px 0;">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 30px;">
+          <h2 data-fr="Livraison à Douala" data-en="Delivery in Douala">Livraison à Douala</h2>
+        </div>
+        <div style="max-width:720px; margin:0 auto; background:var(--cream); padding:36px 32px; border-radius:26px; box-shadow:var(--shadow); text-align:center;">
+          <ul style="list-style:none; display:grid; gap:16px; font-size:1.12rem; margin-bottom:24px; color:#333;">
+            <li><strong>Douala 1</strong> : 500 FCFA</li>
+            <li><strong>Douala 2</strong> : 1 000 FCFA</li>
+            <li><strong data-fr="Douala 3, 4, 5" data-en="Douala 3, 4, 5">Douala 3, 4, 5</strong> : 1 500 - 2 000 FCFA</li>
+          </ul>
+          <p style="color:#1b5e20; font-weight:600; font-size:1.05rem;" data-fr="Commandez via WhatsApp" data-en="Order via WhatsApp">Commandez via WhatsApp</p>
+          <a href="https://wa.me/237677551591" target="_blank" class="btn primary" style="margin-top:18px;" data-fr="Commander sur WhatsApp" data-en="Order on WhatsApp">Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-fr="Nous contacter" data-en="Contact Us">Nous contacter</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3 data-fr="Venez nous voir" data-en="Visit us">Venez nous voir</h3>
+            <ul class="info-list">
+              <li>
+                <div class="icon">📍</div>
+                <div class="info-text">
+                  <strong data-fr="Adresse : Bali, à côté de Douala Design Hotel, Douala" data-en="Address: Bali, next to Douala Design Hotel, Douala">Adresse : Bali, à côté de Douala Design Hotel, Douala</strong>
+                </div>
+              </li>
+              <li>
+                <div class="icon">📞</div>
+                <div class="info-text">
+                  <strong data-fr="Téléphone" data-en="Phone">Téléphone</strong>
+                  <span><a href="tel:+237677551591">+237 6 77 55 15 91</a> <a class="whatsapp-btn" href="https://wa.me/237677551591" target="_blank">WhatsApp</a></span><br>
+                  <span><a href="tel:+237694344434">+237 6 94 34 44 34</a> <a class="whatsapp-btn" href="https://wa.me/237694344434" target="_blank">WhatsApp</a></span>
+                </div>
+              </li>
+              <li>
+                <div class="icon">🕒</div>
+                <div class="info-text">
+                  <strong data-fr="Horaires" data-en="Hours">Horaires</strong>
+                  <span data-fr="Lun-Sam 10h-21h" data-en="Mon-Sat 10am-9pm">Lun-Sam 10h-21h</span>
+                </div>
+              </li>
+            </ul>
+            <div style="margin-top:24px">
+              <iframe src="https://www.google.com/maps?q=Bali+Douala+Design+Hotel+Douala&output=embed" width="100%" height="280" style="border:0; border-radius:16px;" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <h3 data-fr="Envoyez-nous un message" data-en="Send us a message">Envoyez-nous un message</h3>
+            <div class="form-group">
+              <input type="text" id="nom" required data-fr-placeholder="Votre nom" data-en-placeholder="Your name" placeholder="Votre nom">
+            </div>
+            <div class="form-group">
+              <input type="tel" id="telephone" required data-fr-placeholder="Téléphone" data-en-placeholder="Phone" placeholder="Téléphone">
+            </div>
+            <div class="form-group">
+              <textarea id="message" required data-fr-placeholder="Votre message..." data-en-placeholder="Your message..." placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="btn primary form-submit" data-fr="Envoyer" data-en="Send">Envoyer</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 La Saladerie De Claudia — site by TechBroSpace</p>
+      <p><span data-fr="Suivez-nous" data-en="Follow us">Suivez-nous</span> — <a href="https://instagram.com/nottherealkenn_" target="_blank" rel="noopener">@nottherealkenn_</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Language toggle
+    const setLang = (lang) => {
+      document.querySelectorAll('[data-fr]').forEach(el => {
+        const text = el.getAttribute(`data-${lang}`);
+        if (text) el.textContent = text;
+      });
+      document.querySelectorAll('[data-fr-placeholder]').forEach(el => {
+        el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
+      });
+      document.querySelectorAll('.lang-toggle button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      localStorage.setItem('lsdc-lang', lang);
+      document.documentElement.lang = lang;
+    };
+
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    // Mobile nav
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(id).classList.add('active');
+      });
+    });
+
+    // Form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lang = localStorage.getItem('lsdc-lang') || 'fr';
+      const msg = lang === 'fr' 
+        ? 'Merci ! Nous vous contacterons sur WhatsApp très vite.' 
+        : 'Thank you! We will contact you on WhatsApp shortly.';
+      alert(msg);
+      e.target.reset();
+    });
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      setLang(localStorage.getItem('lsdc-lang') || 'fr');
+    });
+  </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
